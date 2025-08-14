@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>elsol • Catálogo de Serviços</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2a6a5a"/>
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <style>
+    :root{
+      --green:#2a6a5a;
+      --yellow:#ffd700;
+      --dark:#0f3d33;
+      --light:#f4f7f6;
+      --card:#ffffff;
+      --accent:#f39c12;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:linear-gradient(180deg,#fff8d6 0%, #e9f7ef 60%, #f4f7f6 100%);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Poppins',sans-serif;color:#233;
+    }
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 18px;background:var(--green);color:#fff;position:sticky;top:0;z-index:10;
+      box-shadow:0 4px 14px rgba(0,0,0,.12);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{
+      width:40px;height:40px;border-radius:12px;background:#1c7759 url('assets/icon-192.png') center/cover no-repeat;
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+    }
+    .brand h1{font-size:1.1rem;margin:0;line-height:1.1}
+    .brand small{display:block;color:#ffd700;opacity:.95}
+    .install-btn{
+      background:var(--yellow);color:#184e3f;border:0;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;
+    }
+    main{max-width:1000px;margin:18px auto;padding:0 16px 40px}
+    .hero{
+      background:#ffffffa8;backdrop-filter:blur(4px);border-radius:16px;padding:18px 16px;margin-bottom:16px;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+    }
+    .hero h2{margin:0 0 8px;color:var(--green)}
+    .search{
+      display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px;
+    }
+    .search input{
+      flex:1;min-width:220px;padding:12px;border:1px solid #cfd8d6;border-radius:12px;font-size:1rem;
+    }
+    .search select, .search button{
+      padding:12px;border-radius:12px;border:1px solid #cfd8d6;background:#fff;cursor:pointer;
+    }
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:14px;
+    }
+    .card{
+      background:var(--card);border-radius:16px;padding:16px;border:1px solid #e7eceb;
+      box-shadow:0 8px 18px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+    .chip{display:inline-block;background:#e9f5f1;color:#1c7759;border:1px solid #cfe8df;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600}
+    .price{font-weight:800;color:#0f3d33}
+    .actions{display:flex;gap:8px;margin-top:auto}
+    .btn{
+      flex:1;padding:10px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+    }
+    .btn.whats{background:#25d366;color:#fff}
+    .btn.more{background:var(--accent);color:#fff}
+    footer{opacity:.8;text-align:center;margin-top:26px;font-size:.9rem}
+    /* Detail sheet */
+    dialog{border:0;border-radius:16px;max-width:720px;width:96%;padding:0;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+    dialog::backdrop{background:rgba(0,0,0,.35)}
+    .sheet{padding:18px}
+    .sheet header{position:unset;border-radius:16px 16px 0 0}
+    .sheet h3{margin:8px 0 0}
+    .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .form input,.form textarea,.form select{width:100%;padding:12px;border:1px solid #cfd8d6;border-radius:12px}
+    .form textarea{min-height:90px;grid-column:1/-1}
+    .sheet .row{display:flex;gap:10px;margin-top:10px}
+    .ghost{background:#fff;border:1px dashed #cfd8d6;color:#2a6a5a}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>elsol <small>Energia que Conecta</small></h1>
+      </div>
+    </div>
+    <button id="installBtn" class="install-btn" hidden>Instalar App</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Catálogo de Serviços</h2>
+      <p>Escolha o serviço e solicite pelo WhatsApp. Funciona offline após instalado.</p>
+      <div class="search">
+        <input id="q" type="search" placeholder="Buscar serviços (ex.: manutenção, câmeras)…" />
+        <select id="cat">
+          <option value="">Todas as categorias</option>
+        </select>
+        <button id="clear">Limpar</button>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+    <footer>© elsol • Engenharia Elétrica, Energia Solar, Instalação & Manutenção, Câmeras de Segurança, Ar Condicionado, Projetos Elétricos</footer>
+  </main>
+
+  <dialog id="sheet">
+    <div class="sheet">
+      <header style="background:var(--green);color:#fff;padding:12px 16px;border-radius:16px 16px 0 0;">
+        <h3 id="sTitle">Serviço</h3>
+        <small id="sCat" style="opacity:.9"></small>
+      </header>
+      <div style="padding:10px 16px 16px">
+        <p id="sDesc"></p>
+        <div class="chip" id="sSLA"></div>
+        <div class="price" id="sPrice" style="margin-top:6px"></div>
+
+        <form id="reqForm" class="form" onsubmit="return false;">
+          <input id="cliNome" placeholder="Seu nome*" required>
+          <input id="cliWhats" placeholder="WhatsApp (DDD+Número)*" required>
+          <input id="cliEndereco" placeholder="Endereço (opcional)">
+          <select id="cliData">
+            <option value="">Data desejada</option>
+            <option>O quanto antes</option>
+            <option>Esta semana</option>
+            <option>Próxima semana</option>
+          </select>
+          <textarea id="cliObs" placeholder="Descreva brevemente sua necessidade…"></textarea>
+        </form>
+
+        <div class="row">
+          <button class="btn whats" id="btnWhats">Solicitar no WhatsApp</button>
+          <button class="btn ghost" id="btnFechar">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
